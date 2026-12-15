@@ -1,9 +1,10 @@
 
 import { Routes, Route, Navigate } from 'react-router-dom'
-import Sidebar from './components/Sidebar'
+import Sidebar from './components/sidebar'
 import Topbar from './components/Topbar'
 import Dashboard from './pages/Dashboard'
 import Courses from './pages/Courses'
+import QuestionBank from './pages/QuestionBank'
 import Login from './pages/Login'
 
 function App() {
@@ -45,7 +46,23 @@ function App() {
           </div>
         }
       />
+      <Route
+  path="/questions"
+  element={
+    <div className="flex min-h-screen bg-gray-50">
+      <Sidebar />
+      <div className="flex-1 min-w-0">
+        <Topbar />
+        <main>
+          <QuestionBank />
+        </main>
+      </div>
+    </div>
+  }
+/>
     </Routes>
+
+    
   )
 }
 
